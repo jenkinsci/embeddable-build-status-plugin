@@ -189,6 +189,18 @@ class JobBadgeActionTest {
     }
 
     @Test
+    void testDoTextOverHttp() throws Exception {
+        try (JenkinsRule.WebClient webClient = j.createWebClient()) {
+            String successfulUrl =
+                    j.getURL().toString() + "job/" + successfulAction.getUrlEncodedFullName() + "/badge/text";
+            assertThat(webClient.getJSON(successfulUrl).getContentAsString(), is("Success"));
+            String notBuiltUrl =
+                    j.getURL().toString() + "job/" + notBuiltAction.getUrlEncodedFullName() + "/badge/text";
+            assertThat(webClient.getJSON(notBuiltUrl).getContentAsString(), is("Not built"));
+        }
+    }
+
+    @Test
     void testGetNumber() {
         assertThat(notBuiltAction.getNumber(), is(nullValue()));
         assertThat(successfulAction.getNumber(), is(nullValue()));

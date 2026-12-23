@@ -107,6 +107,7 @@ public class PublicBuildStatusAction implements UnprotectedRootAction {
         return doIcon(req, rsp, job, build, style, subject, status, color, animatedOverlayColor, config, link);
     }
 
+    @WebMethod(name = "text")
     public String doText(
             StaplerRequest2 req, StaplerResponse2 rsp, @QueryParameter String job, @QueryParameter String build) {
         if (job == null) {

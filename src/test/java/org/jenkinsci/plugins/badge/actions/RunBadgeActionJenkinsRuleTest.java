@@ -55,6 +55,14 @@ class RunBadgeActionJenkinsRuleTest {
     }
 
     @Test
+    void doTextOverHttp() throws Exception {
+        try (JenkinsRule.WebClient webClient = j.createWebClient()) {
+            String textUrl = j.getURL().toString() + action.run.getUrl() + "badge/text";
+            assertThat(webClient.getJSON(textUrl).getContentAsString(), is("Success"));
+        }
+    }
+
+    @Test
     void getNumber() {
         assertThat(action.getNumber(), is(1));
     }
