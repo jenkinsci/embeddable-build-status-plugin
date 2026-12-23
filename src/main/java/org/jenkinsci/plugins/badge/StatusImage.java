@@ -124,7 +124,7 @@ class StatusImage implements HttpResponse {
                 animatedSnippet = new URL(baseUrl, "status/animatedOverlay.svg.snippet");
                 animatedColor = COLORS.get(animatedColorName.toLowerCase());
                 if (animatedColor == null) {
-                    if (colorName.matches("-?[0-9a-fA-F]+")) {
+                    if (animatedColorName.matches("-?[0-9a-fA-F]+")) {
                         animatedColor = "#" + animatedColorName;
                     } else {
                         animatedColor = animatedColorName;

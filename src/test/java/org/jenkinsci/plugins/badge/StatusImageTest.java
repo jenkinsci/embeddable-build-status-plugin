@@ -32,6 +32,7 @@ import static org.hamcrest.Matchers.lessThan;
 import static org.hamcrest.Matchers.nullValue;
 
 import java.lang.reflect.Field;
+import java.nio.charset.StandardCharsets;
 import java.util.Random;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
@@ -144,6 +145,10 @@ class StatusImageTest {
         assertThat(statusImage.getEtag(), containsString(style));
         assertThat(statusImage.getContentType(), is(SVG_CONTENT_TYPE));
         assertThat(Integer.valueOf(statusImage.getLength()), allOf(greaterThan(1237), lessThan(1297)));
+        Field payloadField = StatusImage.class.getDeclaredField("payload");
+        payloadField.setAccessible(true);
+        String svg = new String((byte[]) payloadField.get(statusImage), StandardCharsets.UTF_8);
+        assertThat(svg, containsString("fill=\"#fe7d37\""));
     }
 
     @Test
