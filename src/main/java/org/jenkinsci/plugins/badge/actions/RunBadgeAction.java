@@ -103,6 +103,7 @@ public class RunBadgeAction implements Action, IconSpec {
         return doIcon(style, subject, status, color, animatedOverlayColor, config, link);
     }
 
+    @WebMethod(name = "text")
     public String doText() {
         return run.getIconColor().getDescription();
     }

@@ -112,6 +112,7 @@ public class JobBadgeAction implements Action, IconSpec {
         return doIcon(build, style, subject, status, color, animatedOverlayColor, config, link);
     }
 
+    @WebMethod(name = "text")
     public String doText() {
         return project.getIconColor().getDescription();
     }
