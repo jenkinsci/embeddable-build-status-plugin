@@ -7,6 +7,7 @@ package org.jenkinsci.plugins.badge.dsl;
 import edu.umd.cs.findbugs.annotations.NonNull;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import hudson.Extension;
+import hudson.Util;
 import hudson.model.Run;
 import hudson.model.TaskListener;
 import java.util.HashSet;
@@ -28,10 +29,17 @@ public class AddEmbeddableBadgeConfigStep extends Step {
     /* Package protected for automated tests */
     final EmbeddableBadgeConfig badgeConfig;
 
+    private String color;
+    private String animatedOverlayColor;
+
     @DataBoundConstructor
     public AddEmbeddableBadgeConfigStep(
             @Param(name = "id", description = "The id for the badge configuration") String id) {
         this.badgeConfig = new EmbeddableBadgeConfig(id);
+    }
+
+    public String getId() {
+        return badgeConfig.getID();
     }
 
     public String getID() {
@@ -45,7 +53,7 @@ public class AddEmbeddableBadgeConfigStep extends Step {
     @DataBoundSetter
     @OptionalParam(description = "The subject used for the badge configuration")
     public void setSubject(String subject) {
-        this.badgeConfig.setSubject(subject);
+        this.badgeConfig.setSubject(Util.fixEmptyAndTrim(subject));
     }
 
     public String getStatus() {
@@ -55,27 +63,29 @@ public class AddEmbeddableBadgeConfigStep extends Step {
     @DataBoundSetter
     @OptionalParam(description = "The status used for the badge configuration")
     public void setStatus(String status) {
-        this.badgeConfig.setStatus(status);
+        this.badgeConfig.setStatus(Util.fixEmptyAndTrim(status));
     }
 
     public String getColor() {
-        return badgeConfig.getColor();
+        return color;
     }
 
     @DataBoundSetter
     @OptionalParam(description = "The color used for the badge configuration")
     public void setColor(String color) {
-        this.badgeConfig.setColor(color);
+        this.color = Util.fixEmptyAndTrim(color);
+        this.badgeConfig.setColor(this.color);
     }
 
     public String getAnimatedOverlayColor() {
-        return badgeConfig.getAnimatedOverlayColor();
+        return animatedOverlayColor;
     }
 
     @DataBoundSetter
     @OptionalParam(description = "The animated overlay color used for the badge configuration")
     public void setAnimatedOverlayColor(String animatedOverlayColor) {
-        this.badgeConfig.setAnimatedOverlayColor(animatedOverlayColor);
+        this.animatedOverlayColor = Util.fixEmptyAndTrim(animatedOverlayColor);
+        this.badgeConfig.setAnimatedOverlayColor(this.animatedOverlayColor);
     }
 
     public String getLink() {
@@ -85,7 +95,7 @@ public class AddEmbeddableBadgeConfigStep extends Step {
     @DataBoundSetter
     @OptionalParam(description = "The link the will be followed when clicking on the svg")
     public void setLink(String link) {
-        this.badgeConfig.setLink(link);
+        this.badgeConfig.setLink(Util.fixEmptyAndTrim(link));
     }
 
     @Override
