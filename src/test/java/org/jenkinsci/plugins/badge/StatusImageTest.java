@@ -298,6 +298,22 @@ class StatusImageTest {
         assertThat(Integer.valueOf(statusImage.getLength()), is(656));
     }
 
+    @Test
+    void testContentTypeForFileName() {
+        assertThat(StatusImage.contentTypeFor("images/32x32/blue.png"), is(PNG_CONTENT_TYPE));
+        assertThat(StatusImage.contentTypeFor("images/32x32/blue.PNG"), is(PNG_CONTENT_TYPE));
+        assertThat(StatusImage.contentTypeFor("images/32x32/blue.gif"), is("image/gif"));
+        assertThat(StatusImage.contentTypeFor("images/32x32/blue.GIF"), is("image/gif"));
+        assertThat(StatusImage.contentTypeFor("status/flat.svg"), is(SVG_CONTENT_TYPE));
+        assertThat(StatusImage.contentTypeFor("status/flat.SVG"), is(SVG_CONTENT_TYPE));
+        assertThat(StatusImage.contentTypeFor("images/blue.jpg"), is("image/jpeg"));
+        assertThat(StatusImage.contentTypeFor("images/blue.JPG"), is("image/jpeg"));
+        assertThat(StatusImage.contentTypeFor("images/blue.jpeg"), is("image/jpeg"));
+        assertThat(StatusImage.contentTypeFor("images/blue.JPEG"), is("image/jpeg"));
+        assertThat(StatusImage.contentTypeFor("images/blue.bmp"), is(nullValue()));
+        assertThat(StatusImage.contentTypeFor("images/blue"), is(nullValue()));
+    }
+
     // ========================================================================
     // Font Loading Tests - Added for performance fix verification
     // ========================================================================
