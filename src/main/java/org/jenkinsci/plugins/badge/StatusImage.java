@@ -19,6 +19,7 @@ import java.net.MalformedURLException;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
+import java.util.Locale;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -84,6 +85,22 @@ class StatusImage implements HttpResponse {
             payload = IOUtils.toByteArray(s);
         }
         length = Integer.toString(payload.length);
+        contentType = contentTypeFor(fileName);
+    }
+
+    /* Package protected for tests */
+    static String contentTypeFor(String fileName) {
+        String lowerCaseFileName = fileName.toLowerCase(Locale.ROOT);
+        if (lowerCaseFileName.endsWith(".png")) {
+            return "image/png";
+        } else if (lowerCaseFileName.endsWith(".gif")) {
+            return "image/gif";
+        } else if (lowerCaseFileName.endsWith(".svg")) {
+            return "image/svg+xml;charset=utf-8";
+        } else if (lowerCaseFileName.endsWith(".jpg") || lowerCaseFileName.endsWith(".jpeg")) {
+            return "image/jpeg";
+        }
+        return null;
     }
 
     StatusImage(String subject, String status, String colorName, String animatedColorName, String style, String link)
