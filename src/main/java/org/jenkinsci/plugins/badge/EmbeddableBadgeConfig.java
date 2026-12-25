@@ -4,6 +4,7 @@
  */
 package org.jenkinsci.plugins.badge;
 
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.Map;
@@ -31,6 +32,9 @@ public class EmbeddableBadgeConfig implements Serializable {
         this.id = id;
     }
 
+    @SuppressFBWarnings(
+            value = "NM_CONFUSING",
+            justification = "Retained for backward compatibility alongside AddEmbeddableBadgeConfigStep#getId().")
     public String getID() {
         return id;
     }
