@@ -84,6 +84,15 @@ class StatusImage implements HttpResponse {
             payload = IOUtils.toByteArray(s);
         }
         length = Integer.toString(payload.length);
+        if (fileName.endsWith(".png")) {
+            contentType = "image/png";
+        } else if (fileName.endsWith(".gif")) {
+            contentType = "image/gif";
+        } else if (fileName.endsWith(".svg")) {
+            contentType = "image/svg+xml;charset=utf-8";
+        } else if (fileName.endsWith(".jpg") || fileName.endsWith(".jpeg")) {
+            contentType = "image/jpeg";
+        }
     }
 
     StatusImage(String subject, String status, String colorName, String animatedColorName, String style, String link)
