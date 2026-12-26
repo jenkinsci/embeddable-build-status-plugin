@@ -107,16 +107,16 @@ class StatusImage implements HttpResponse {
             throws IOException {
         // escape URL parameters
         if (subject != null) {
-            subject = StringEscapeUtils.escapeHtml4(subject);
+            subject = StringEscapeUtils.escapeXml10(subject);
         }
         if (status != null) {
-            status = StringEscapeUtils.escapeHtml4(status);
+            status = StringEscapeUtils.escapeXml10(status);
         }
         if (animatedColorName != null) {
-            animatedColorName = StringEscapeUtils.escapeHtml4(animatedColorName);
+            animatedColorName = StringEscapeUtils.escapeXml10(animatedColorName);
         }
         if (colorName != null) {
-            colorName = StringEscapeUtils.escapeHtml4(colorName);
+            colorName = StringEscapeUtils.escapeXml10(colorName);
         }
         if (link != null) {
             // double-escape because concatenating into an attribute effectively removes one level of quoting
