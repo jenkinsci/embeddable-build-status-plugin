@@ -46,10 +46,36 @@ public class BuildParameterRunSelectorExtension implements InternalRunSelectorEx
         return false;
     }
 
+    private boolean matchesSpecific(Run run, String specific) {
+        if (specific == null) {
+            return true;
+        }
+        Result result = run.getResult();
+        if (result == null) {
+            return false;
+        }
+        boolean isCompleted = result.isCompleteBuild();
+        boolean isSuccessful = result == Result.SUCCESS;
+        boolean isFailed = result == Result.FAILURE;
+        boolean isUnstable = result == Result.UNSTABLE;
+        boolean isUnsuccessful = !isSuccessful;
+        boolean isStable = isSuccessful;
+
+        return ("Completed".equals(specific) && isCompleted)
+                || ("Successful".equals(specific) && isCompleted && isSuccessful)
+                || ("Failed".equals(specific) && isCompleted && isFailed)
+                || ("Unstable".equals(specific) && isCompleted && isUnstable)
+                || ("Unsuccessful".equals(specific) && isCompleted && isUnsuccessful)
+                || ("Stable".equals(specific) && isCompleted && isStable);
+    }
+
     private Run findSpecific(Job job, Run run, String what, String specific) {
         if (run == null) {
             if ("first".equals(what)) {
-                run = findSpecific(job, job.getFirstBuild(), what, specific);
+                run = job.getFirstBuild();
+                if (run != null && !matchesSpecific(run, specific)) {
+                    run = findSpecific(job, run, what, specific);
+                }
             } else {
                 if (specific != null) {
                     switch (specific) {
@@ -88,30 +114,8 @@ public class BuildParameterRunSelectorExtension implements InternalRunSelectorEx
                     run = run.getPreviousBuild();
                 }
 
-                if (run != null) {
-                    boolean doBreak = specific == null;
-                    if (!doBreak) {
-                        Result result = run.getResult();
-                        if (result != null) {
-                            boolean isCompleted = result.isCompleteBuild();
-                            boolean isSuccessful = result == Result.SUCCESS;
-                            boolean isFailed = result == Result.FAILURE;
-                            boolean isUnstable = result == Result.UNSTABLE;
-                            boolean isUnsuccessful = !isSuccessful;
-                            boolean isStable = isSuccessful;
-
-                            doBreak = ("Completed".equals(specific) && isCompleted)
-                                    || ("Successful".equals(specific) && isCompleted && isSuccessful)
-                                    || ("Failed".equals(specific) && isCompleted && isFailed)
-                                    || ("Unstable".equals(specific) && isCompleted && isUnstable)
-                                    || ("Unsuccessful".equals(specific) && isCompleted && isUnsuccessful)
-                                    || ("Stable".equals(specific) && isCompleted && isStable);
-                        }
-                    }
-
-                    if (doBreak) {
-                        break;
-                    }
+                if (run != null && matchesSpecific(run, specific)) {
+                    break;
                 }
             } while (run != null);
         }
