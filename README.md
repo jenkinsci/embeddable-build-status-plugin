@@ -132,20 +132,38 @@ This searches in the last `10` runs for the first successful build of the `maste
 
 ### `link`
 
-Provide a link to be opened on clicking on the badge, for example
-`?link=https://example.com/build`.
+Provide a link to be opened on clicking on the badge and it opens in a new
+tab or window.
 
-Only `http` and `https` links are used; other values are ignored.
+You can set it in the badge URL and you can also set it in Pipeline with
+`addEmbeddableBadgeConfiguration` and then use that configuration through
+the `config` query parameter and a `link` in the URL takes precedence over
+the link from the configuration.
 
-The link is part of the generated SVG, so it can only be clicked when the
-browser renders the SVG as a document: opening the badge URL directly,
-embedding it with `iframe` or `object`, or inlining the SVG in the page.
-When the badge is embedded with an `img` tag, as in most README files, the
-browser treats the SVG as an image and the link is not clickable; wrap the
-badge in your own link in that case.
+For example `?link=https://example.com/build` and URL encode the value when
+it contains characters like `?` or `&` or `#` like
+`?link=https%3A%2F%2Fexample.com%2Fbuild%3Fa%3D1%26b%3D2` and no encoding is
+needed for the Pipeline value.
+
+Only `http` and `https` links are used and other values are ignored and the
+`ball` styles ignore this parameter like the other query parameters.
+
+The badge builder in the Jenkins UI has no field for `link` yet and the
+snippets it generates wrap the badge image in a link to the job page and you
+need to add `link` to the URL yourself or set it from Pipeline.
+
+The link is inside the generated SVG and it can only be clicked when the
+browser renders the SVG as a document and that means opening the badge URL
+directly or embedding it with `iframe` or `object` or fetching the SVG and
+inlining its markup in the page and a copied static SVG will not update when
+the build status changes.
+
+When the badge is embedded with an `img` tag like in most README files the
+browser treats the SVG as an image and the link inside it is not clickable
+and you should wrap the badge in your own link in that case.
 
 Embedding with `iframe` can also be blocked by the Jenkins Content Security
-Policy `frame-ancestors` directive; see the
+Policy `frame-ancestors` directive and see the
 [CSP plugin](https://plugins.jenkins.io/csp/) if the frame does not load.
 
 ## Parameter Resolver
