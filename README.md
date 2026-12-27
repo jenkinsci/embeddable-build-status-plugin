@@ -132,25 +132,23 @@ This searches in the last `10` runs for the first successful build of the `maste
 
 ### `link`
 
-Provide a link to be opened on clicking on the badge and it opens in a new
-tab or window.
+Specifies the URL to open when a user clicks the badge. The link opens in a new tab or window.
 
-You can set it in the badge URL and you can also set it in Pipeline with
-`addEmbeddableBadgeConfiguration` and then use that configuration through
-the `config` query parameter and a `link` in the URL takes precedence over
-the link from the configuration.
+You can configure link in the badge URL or through Pipeline using `addEmbeddableBadgeConfiguration`. When using Pipeline configuration, reference the configuration with the config query parameter. If both the badge URL and the Pipeline configuration specify a link, the value in the badge URL takes precedence.
 
-For example `?link=https://example.com/build` and URL encode the value when
-it contains characters like `?` or `&` or `#` like
-`?link=https%3A%2F%2Fexample.com%2Fbuild%3Fa%3D1%26b%3D2` and no encoding is
-needed for the Pipeline value.
+For example:
 
-Only `http` and `https` links are used and other values are ignored and the
-`ball` styles ignore this parameter like the other query parameters.
+    `?link=https://example.com/build`
 
-The badge builder in the Jenkins UI has no field for `link` yet and the
-snippets it generates wrap the badge image in a link to the job page and you
-need to add `link` to the URL yourself or set it from Pipeline.
+If the URL contains query parameters or other characters that require encoding (such as ?, &, or #), URL-encode the value:
+
+    `?link=https%3A%2F%2Fexample.com%2Fbuild%3Fa%3D1%26b%3D2`
+
+When configuring the link through Pipeline, URL encoding is not necessary.
+
+Only `http` and `https` URLs are supported. Other URL schemes are ignored. The ball badge styles do not support the link parameter.
+
+**Jenkins UI badge builder**: The badge builder does not currently provide a field for configuring link. The HTML snippets it generates wrap the badge image in a link to the Jenkins job page. To use a different destination, add the link parameter to the badge URL yourself or configure it through Pipeline.
 
 The link is inside the generated SVG and it can only be clicked when the
 browser renders the SVG as a document and that means opening the badge URL
