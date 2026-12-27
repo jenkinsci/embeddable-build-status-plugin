@@ -132,7 +132,21 @@ This searches in the last `10` runs for the first successful build of the `maste
 
 ### `link`
 
-Provide a link to be opened on clicking on the badge.
+Provide a link to be opened on clicking on the badge, for example
+`?link=https://example.com/build`.
+
+Only `http` and `https` links are used; other values are ignored.
+
+The link is part of the generated SVG, so it can only be clicked when the
+browser renders the SVG as a document: opening the badge URL directly,
+embedding it with `iframe` or `object`, or inlining the SVG in the page.
+When the badge is embedded with an `img` tag, as in most README files, the
+browser treats the SVG as an image and the link is not clickable; wrap the
+badge in your own link in that case.
+
+Embedding with `iframe` can also be blocked by the Jenkins Content Security
+Policy `frame-ancestors` directive; see the
+[CSP plugin](https://plugins.jenkins.io/csp/) if the frame does not load.
 
 ## Parameter Resolver
 
