@@ -132,7 +132,37 @@ This searches in the last `10` runs for the first successful build of the `maste
 
 ### `link`
 
-Provide a link to be opened on clicking on the badge.
+Specifies the URL to open when a user clicks the badge. The link opens in a new tab or window.
+
+You can configure link in the badge URL or through Pipeline using `addEmbeddableBadgeConfiguration`. When using Pipeline configuration, reference the configuration with the config query parameter. If both the badge URL and the Pipeline configuration specify a link, the value in the badge URL takes precedence.
+
+For example:
+
+    `?link=https://example.com/build`
+
+If the URL contains query parameters or other characters that require encoding (such as ?, &, or #), URL-encode the value:
+
+    `?link=https%3A%2F%2Fexample.com%2Fbuild%3Fa%3D1%26b%3D2`
+
+When configuring the link through Pipeline, URL encoding is not necessary.
+
+Only `http` and `https` URLs are supported. Other URL schemes are ignored. The ball badge styles do not support the link parameter.
+
+**Jenkins UI badge builder**: The badge builder does not currently provide a field for configuring link. The HTML snippets it generates wrap the badge image in a link to the Jenkins job page. To use a different destination, add the link parameter to the badge URL yourself or configure it through Pipeline.
+
+The link is inside the generated SVG and it can only be clicked when the
+browser renders the SVG as a document and that means opening the badge URL
+directly or embedding it with `iframe` or `object` or fetching the SVG and
+inlining its markup in the page and a copied static SVG will not update when
+the build status changes.
+
+When the badge is embedded with an `img` tag like in most README files the
+browser treats the SVG as an image and the link inside it is not clickable
+and you should wrap the badge in your own link in that case.
+
+Embedding with `iframe` can also be blocked by the Jenkins Content Security
+Policy `frame-ancestors` directive and see the
+[CSP plugin](https://plugins.jenkins.io/csp/) if the frame does not load.
 
 ## Parameter Resolver
 
