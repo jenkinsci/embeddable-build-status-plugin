@@ -78,6 +78,26 @@ class BuildParameterRunSelectorExtensionTest {
     }
 
     @Test
+    void shouldSelectOnlyBuildAsFirstBuild() {
+        when(mockProject.getFirstBuild()).thenReturn(mockRun);
+        when(mockRun.getNextBuild()).thenReturn(null);
+        Run actualRun = extension.select(mockProject, "first", null);
+        assertThat(actualRun, is(mockRun));
+    }
+
+    @Test
+    void shouldSelectFirstBuildWhenItIsFirstSuccessfulBuild() {
+        Run mockRun2 = Mockito.mock(Run.class);
+        when(mockProject.getFirstBuild()).thenReturn(mockRun);
+        when(mockRun.getResult()).thenReturn(Result.SUCCESS);
+        when(mockRun.getNextBuild()).thenReturn(mockRun2);
+        when(mockRun2.getResult()).thenReturn(Result.FAILURE);
+        when(mockRun2.getNextBuild()).thenReturn(null);
+        Run actualRun = extension.select(mockProject, "firstSuccessful", null);
+        assertThat(actualRun, is(mockRun));
+    }
+
+    @Test
     void shouldSelectLastUnsuccessfulBuild() {
         when(mockProject.getLastUnsuccessfulBuild()).thenReturn(mockRun);
         Run actualRun = extension.select(mockProject, "lastUnsuccessful", null);
