@@ -70,6 +70,66 @@ class AddEmbeddableBadgeConfigStepTest {
     }
 
     @Test
+    void testGetIdMatchesGetID() {
+        assertEquals("testId", step.getId());
+        assertEquals(step.getID(), step.getId());
+    }
+
+    @Test
+    void testOptionalSettersNormalizeBlankValuesToNull() {
+        step.setSubject("");
+        step.setStatus("   ");
+        step.setColor("");
+        step.setAnimatedOverlayColor(" \t ");
+        step.setLink("");
+
+        assertNull(step.getSubject());
+        assertNull(step.getStatus());
+        assertNull(step.getColor());
+        assertNull(step.getAnimatedOverlayColor());
+        assertNull(step.getLink());
+
+        assertNull(step.badgeConfig.getSubject());
+        assertNull(step.badgeConfig.getStatus());
+        assertNull(step.badgeConfig.getColor());
+        assertNull(step.badgeConfig.getAnimatedOverlayColor());
+        assertNull(step.badgeConfig.getLink());
+
+        step.setSubject("  Build  ");
+        step.setStatus(" passing ");
+        step.setColor(" brightgreen ");
+        step.setAnimatedOverlayColor(" green ");
+        step.setLink(" https://example.com ");
+
+        assertEquals("Build", step.getSubject());
+        assertEquals("passing", step.getStatus());
+        assertEquals("brightgreen", step.getColor());
+        assertEquals("green", step.getAnimatedOverlayColor());
+        assertEquals("https://example.com", step.getLink());
+    }
+
+    @Test
+    void testComputedBadgeColorsDoNotLeakIntoStepGetters() {
+        step.setStatus("running");
+
+        assertNull(step.getColor());
+        assertNull(step.getAnimatedOverlayColor());
+        assertEquals("blue", step.badgeConfig.getColor());
+        assertEquals("blue", step.badgeConfig.getAnimatedOverlayColor());
+
+        step.badgeConfig.setStatus("passing");
+        assertEquals("brightgreen", step.badgeConfig.getColor());
+        assertNull(step.badgeConfig.getAnimatedOverlayColor());
+
+        step.setColor("orange");
+        step.setAnimatedOverlayColor("red");
+        assertEquals("orange", step.getColor());
+        assertEquals("red", step.getAnimatedOverlayColor());
+        assertEquals("orange", step.badgeConfig.getColor());
+        assertEquals("red", step.badgeConfig.getAnimatedOverlayColor());
+    }
+
+    @Test
     void testDescriptor() {
         AddEmbeddableBadgeConfigStep.DescriptorImpl descriptor = new AddEmbeddableBadgeConfigStep.DescriptorImpl();
         assertEquals("addEmbeddableBadgeConfiguration", descriptor.getFunctionName());
