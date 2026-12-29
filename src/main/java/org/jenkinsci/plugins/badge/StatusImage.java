@@ -105,7 +105,8 @@ class StatusImage implements HttpResponse {
 
     StatusImage(String subject, String status, String colorName, String animatedColorName, String style, String link)
             throws IOException {
-        // escape URL parameters
+        double[] widths = {measureText(subject) + 20, measureText(status) + 20};
+        // Escape values for safe insertion into XML/SVG output
         if (subject != null) {
             subject = StringEscapeUtils.escapeXml10(subject);
         }
@@ -148,8 +149,6 @@ class StatusImage implements HttpResponse {
                     }
                 }
             }
-
-            double[] widths = {measureText(subject) + 20, measureText(status) + 20};
 
             if (animatedColor != null) {
                 widths[1] += 4;

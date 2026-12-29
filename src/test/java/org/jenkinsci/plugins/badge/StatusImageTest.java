@@ -94,6 +94,22 @@ class StatusImageTest {
     }
 
     @Test
+    void testBadgeWidthWithEscapedApostrophe() throws Exception {
+        String subject = "Bob's build";
+        String status = "Bob's build";
+
+        StatusImage statusImage = new StatusImage(subject, status, "lightgrey", null, null, null);
+
+        Field payloadField = StatusImage.class.getDeclaredField("payload");
+        payloadField.setAccessible(true);
+        String svg = new String((byte[]) payloadField.get(statusImage), StandardCharsets.UTF_8);
+
+        assertThat(svg, containsString("x=\"82.0\""));
+        assertThat(svg, containsString("width=\"164.0\""));
+        assertThat(svg, containsString("Bob&apos;s build"));
+    }
+
+    @Test
     void testConstructorExamplePage() throws Exception {
         String subject = "Custom Subject";
         String status = "Any State";
