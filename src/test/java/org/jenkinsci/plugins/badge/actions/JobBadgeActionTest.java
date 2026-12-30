@@ -83,6 +83,79 @@ class JobBadgeActionTest {
         checkBadgeStatus("icon.svg", 1);
     }
 
+    @Test
+    void testBadgeWithNonAsciiSubject() throws Exception {
+        JobBadgeAction action = new JobBadgeAction(successfulAction.project);
+
+        String jenkinsUrl = j.getURL().toString() + "job/" + action.getUrlEncodedFullName() + "/badge/icon";
+
+        // "läuft" URL-encoded as l%C3%A4uft
+        String badgeUrl = jenkinsUrl + "?subject=" + "l%C3%A4uft";
+
+        try (JenkinsRule.WebClient webClient = j.createWebClient()) {
+            JenkinsRule.JSONWebResponse json = webClient.getJSON(badgeUrl);
+            String result = json.getContentAsString();
+
+            assertThat(result, containsString("läuft"));
+            assertThat(result, not(containsString("&auml;")));
+        }
+    }
+
+    @Test
+    void testBadgeWithXmlSpecialCharacterSubject() throws Exception {
+        JobBadgeAction action = new JobBadgeAction(successfulAction.project);
+
+        String jenkinsUrl = j.getURL().toString() + "job/" + action.getUrlEncodedFullName() + "/badge/icon";
+
+        // "a<b" URL-encoded as a%3Cb
+        String badgeUrl = jenkinsUrl + "?subject=" + "a%3Cb";
+
+        try (JenkinsRule.WebClient webClient = j.createWebClient()) {
+            JenkinsRule.JSONWebResponse json = webClient.getJSON(badgeUrl);
+            String result = json.getContentAsString();
+
+            assertThat(result, containsString("a&lt;b"));
+            assertThat(result, not(containsString("a<b")));
+        }
+    }
+
+    @Test
+    void testBadgeWithNonAsciiStatus() throws Exception {
+        JobBadgeAction action = new JobBadgeAction(successfulAction.project);
+
+        String jenkinsUrl = j.getURL().toString() + "job/" + action.getUrlEncodedFullName() + "/badge/icon";
+
+        // "größer" URL-encoded as gr%C3%B6%C3%9Fer
+        String badgeUrl = jenkinsUrl + "?status=" + "gr%C3%B6%C3%9Fer";
+
+        try (JenkinsRule.WebClient webClient = j.createWebClient()) {
+            JenkinsRule.JSONWebResponse json = webClient.getJSON(badgeUrl);
+            String result = json.getContentAsString();
+
+            assertThat(result, containsString("größer"));
+            assertThat(result, not(containsString("&ouml;")));
+            assertThat(result, not(containsString("&szlig;")));
+        }
+    }
+
+    @Test
+    void testBadgeWithXmlSpecialCharacterStatus() throws Exception {
+        JobBadgeAction action = new JobBadgeAction(successfulAction.project);
+
+        String jenkinsUrl = j.getURL().toString() + "job/" + action.getUrlEncodedFullName() + "/badge/icon";
+
+        // "c<d" URL-encoded as c%3Cd
+        String badgeUrl = jenkinsUrl + "?status=" + "c%3Cd";
+
+        try (JenkinsRule.WebClient webClient = j.createWebClient()) {
+            JenkinsRule.JSONWebResponse json = webClient.getJSON(badgeUrl);
+            String result = json.getContentAsString();
+
+            assertThat(result, containsString("c&lt;d"));
+            assertThat(result, not(containsString("c<d")));
+        }
+    }
+
     private void checkBadgeStatus(String lastComponent) throws Exception {
         checkBadgeStatus(lastComponent, null);
     }
