@@ -106,7 +106,11 @@ class StatusImage implements HttpResponse {
     StatusImage(String subject, String status, String colorName, String animatedColorName, String style, String link)
             throws IOException {
         double[] widths = {measureText(subject) + 20, measureText(status) + 20};
-        // Escape values for safe insertion into XML/SVG output
+        // The subject, status, and color values below are already decoded from the
+        // request URL when they reach StatusImage and are inserted into the SVG,
+        // which is XML. They are escaped as XML 1.0 so XML special characters are
+        // handled safely while non-ASCII text stays readable (URLEncoder would
+        // display "läuft" as "l%C3%A4uft").
         if (subject != null) {
             subject = StringEscapeUtils.escapeXml10(subject);
         }
